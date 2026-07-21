@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منحفكم | وزنك المثالي ونظامك الغذائي</title>
+  <meta name="description" content="منحفكم يحسب وزنك المثالي ويبني لك نظاماً غذائياً وتمارين تناسب جسمك وهدفك." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=El+Messiri:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb--1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--2" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="logo" href="#top" id="logoHome" data-i18n="brand">منحفكم</a>
+    <nav class="nav" id="mainNav">
+      <a href="#calc" id="navCalc" class="hidden" data-i18n="navCalc">احسب</a>
+      <a href="#results" id="navPlan" class="hidden" data-i18n="navPlan">خطتك</a>
+      <a href="#scanSection" id="navScan" data-i18n="navScan">تصوير AI</a>
+    </nav>
+    <label class="lang-wrap">
+      <span data-i18n="lang">اللغة</span>
+      <select id="langSelect" aria-label="Language">
+        <option value="ar">العربية</option>
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="de">Deutsch</option>
+        <option value="pt">Português</option>
+        <option value="es">Español (AR)</option>
+      </select>
+    </label>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero__copy">
+        <p class="brand" data-i18n="brand">منحفكم</p>
+        <h1 data-i18n="heroTitle">جسمك يستحق خطة واضحة</h1>
+        <p class="lede" data-i18n="heroLede">أدخل عمرك وطولك ووزنك، ونحسب لك الوزن المثالي ونظاماً غذائياً وتمارين — مع خيار نظام الطيبات وتقوية عضلة محددة.</p>
+        <button type="button" class="btn btn--primary" id="startBtn" data-i18n="startNow">ابدأ الآن</button>
+        <button type="button" class="btn btn--ghost" id="scanHeroBtn" data-i18n="navScan">تصوير بالذكاء الاصطناعي</button>
+      </div>
+      <div class="hero__visual" aria-hidden="true">
+        <div class="hero-ring"></div>
+        <div class="hero-panel">
+          <span class="hero-panel__label" data-i18n="heroPanelLabel">هدفك</span>
+          <strong data-i18n="heroPanelText">وزن مثالي + طاقة أفضل</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="calc hidden" id="calc">
+      <div class="section-head">
+        <h2 data-i18n="yourData">بياناتك</h2>
+        <p data-i18n="yourDataHint">املأ الحقول لنحسب خطتك الشخصية.</p>
+      </div>
+
+      <form class="form" id="planForm">
+        <div class="form__grid">
+          <label class="field">
+            <span data-i18n="gender">الجنس</span>
+            <select id="gender" required>
+              <option value="male" data-i18n="male">ذكر</option>
+              <option value="female" data-i18n="female">أنثى</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-i18n="age">العمر (سنة)</span>
+            <input type="number" id="age" min="12" max="80" placeholder="25" required />
+          </label>
+
+          <label class="field">
+            <span data-i18n="height">الطول (سم)</span>
+            <input type="number" id="height" min="120" max="230" placeholder="170" required />
+          </label>
+
+          <label class="field">
+            <span data-i18n="weight">الوزن الحالي (كغ)</span>
+            <input type="number" id="weight" min="30" max="250" step="0.1" placeholder="مثلاً 80 كغ" required inputmode="decimal" />
+            <small class="field-hint">بالكيلوغرام فقط (من 30 إلى 250 كغ) — مو بالغرام</small>
+          </label>
+
+          <label class="field">
+            <span data-i18n="activity">مستوى النشاط</span>
+            <select id="activity" required>
+              <option value="1.2" data-i18n="act1">قليل الحركة</option>
+              <option value="1.375" selected data-i18n="act2">نشاط خفيف (1–3 أيام)</option>
+              <option value="1.55" data-i18n="act3">نشاط متوسط (3–5 أيام)</option>
+              <option value="1.725" data-i18n="act4">نشاط عالي (6–7 أيام)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-i18n="goal">هدفك</span>
+            <select id="goal" required>
+              <option value="lose" data-i18n="goalLose">تنحيف</option>
+              <option value="fatloss" data-i18n="goalFat">إنقاص الدهون</option>
+              <option value="muscle" data-i18n="goalMuscle">تكبير عضل</option>
+            </select>
+          </label>
+
+          <label class="field field--accent">
+            <span class="field__label-row">
+              <span data-i18n="dietSystem">نظام الأكل</span>
+              <button type="button" class="info-btn hidden" id="tayibatInfoBtn" data-i18n-aria="tayibatInfo" aria-label="مسموحات وممنوعات نظام الطيبات" title="؟">؟</button>
+            </span>
+            <select id="dietMode" required>
+              <option value="normal" data-i18n="dietNormal">نظام عادي</option>
+              <option value="tayibat" data-i18n="dietTayibat">نظام الطيبات</option>
+              <option value="vegetarian" data-i18n="dietVegetarian">نظام نباتي</option>
+              <option value="lowcarb" data-i18n="dietLowcarb">قليل الكربوهيدرات</option>
+              <option value="lactose" data-i18n="dietLactose">دون لاكتوز</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-i18n="place">مكان التمرين</span>
+            <select id="place" required>
+              <option value="both" selected data-i18n="placeBoth">البيت والجيم</option>
+              <option value="home" data-i18n="placeHome">البيت فقط</option>
+              <option value="gym" data-i18n="placeGym">الجيم فقط</option>
+            </select>
+          </label>
+        </div>
+
+        <fieldset class="muscle-box hidden" id="muscleBox">
+          <legend data-i18n="muscleLegend">اختر العضلة اللي تبغى تكبرها</legend>
+          <p class="muscle-hint" data-i18n="muscleHint">لازم تختار عضلة عشان نعطيك تمارين مخصّصة لها.</p>
+          <div class="muscle-grid" id="muscleGrid">
+            <label class="chip"><input type="radio" name="muscle" value="shoulders" /><span data-i18n="shoulders">الكتف</span></label>
+            <label class="chip"><input type="radio" name="muscle" value="chest" /><span data-i18n="chest">الصدر</span></label>
+            <label class="chip"><input type="radio" name="muscle" value="back" /><span data-i18n="back">الظهر</span></label>
+            <label class="chip"><input type="radio" name="muscle" value="arms" /><span data-i18n="arms">الذراعين</span></label>
+            <label class="chip"><input type="radio" name="muscle" value="abs" /><span data-i18n="abs">البطن</span></label>
+            <label class="chip"><input type="radio" name="muscle" value="legs" /><span data-i18n="legs">الأرجل</span></label>
+            <label class="chip"><input type="radio" name="muscle" value="glutes" /><span data-i18n="glutes">المؤخرة</span></label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn--primary btn--wide" data-i18n="submit">احسب خطتي</button>
+      </form>
+    </section>
+
+    <section class="scan hidden" id="scanSection">
+      <div class="section-head">
+        <h2 data-i18n="scanTitle">تصوير بالذكاء الاصطناعي</h2>
+        <p data-i18n="scanHint">صوّر منتجاً أو أكلة لنقدّر السعرات من قواعد بيانات موثوقة + قراءة الملصق، مع رابط تحقق من Google.</p>
+      </div>
+
+      <div class="scan-box">
+        <div class="scan-modes">
+          <label class="chip"><input type="radio" name="scanMode" value="meal" checked /><span data-i18n="scanMeal">أكلة / وجبة</span></label>
+          <label class="chip"><input type="radio" name="scanMode" value="product" /><span data-i18n="scanProduct">منتج معلّب</span></label>
+        </div>
+
+        <div class="scan-actions">
+          <label class="btn btn--primary scan-upload">
+            <span data-i18n="scanCamera">تصوير</span>
+            <input type="file" id="scanCamera" accept="image/*" capture="environment" hidden />
+          </label>
+          <label class="btn btn--ghost scan-upload">
+            <span data-i18n="scanGallery">من المعرض</span>
+            <input type="file" id="scanFile" accept="image/*" hidden />
+          </label>
+        </div>
+
+        <div class="scan-preview-wrap hidden" id="scanPreviewWrap">
+          <img id="scanPreview" alt="معاينة الأكلة" />
+        </div>
+
+        <div class="form__grid scan-fields">
+          <label class="field">
+            <span data-i18n="scanName">اسم الأكلة / المنتج (يساعد الدقة)</span>
+            <input type="text" id="scanFoodName" placeholder="مثلاً: كبسة، شاورما، لبن المراعي…" />
+          </label>
+          <label class="field">
+            <span data-i18n="scanPortion">حجم الحصة</span>
+            <select id="scanPortion"></select>
+          </label>
+          <label class="field">
+            <span data-i18n="scanGrams">الوزن بالغرام</span>
+            <input type="number" id="scanGrams" min="20" max="2000" step="10" value="250" />
+          </label>
+        </div>
+
+        <button type="button" class="btn btn--primary btn--wide" id="scanAnalyzeBtn" data-i18n="scanAnalyze">تحليل السعرات</button>
+        <p class="scan-status" id="scanStatus" data-i18n="scanReady">ارفع صورة أو اكتب الاسم ثم اضغط تحليل.</p>
+        <div id="scanResult" class="scan-result"></div>
+        <p class="scan-disclaimer" data-i18n="scanDisclaimer">التقدير تقريبي للتعليم والمتابعة اليومية. المنتجات عبر Open Food Facts، والوجبات من جداول طاقة غذائية شائعة متوافقة مع منهجية الإرشاد الصحي. ليس بديلاً عن ملصق المنتج أو استشارة مختص.</p>
+      </div>
+    </section>
+
+    <section class="results hidden" id="results" aria-live="polite">
+      <div class="section-head">
+        <h2 data-i18n="planTitle">خطتك من منحفكم</h2>
+        <p data-i18n="planHint">مهام يومية — علّم صح لما تخلّص، وتتجدد كل 24 ساعة.</p>
+      </div>
+
+      <div class="day-bar" id="dayBar">
+        <div class="day-bar__top">
+          <strong data-i18n="dayTasks">مهام اليوم</strong>
+          <span id="dayCountdown" data-i18n="renewIn">تتجدد خلال 24 ساعة</span>
+        </div>
+        <div class="day-bar__track" aria-hidden="true">
+          <div class="day-bar__fill" id="dayProgressFill"></div>
+        </div>
+        <p class="day-bar__meta" id="dayProgressText">0 / 0</p>
+      </div>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="panels">
+        <article class="panel" id="dietPanel">
+          <h3 data-i18n="dietTasks">مهام الأكل اليوم</h3>
+          <div class="panel__body" id="dietBody"></div>
+        </article>
+
+        <article class="panel" id="workoutPanel">
+          <h3 id="workoutTitle" data-i18n="workoutTasks">مهام التمارين اليوم</h3>
+          <div class="panel__body" id="workoutBody"></div>
+        </article>
+
+        <article class="panel panel--accent hidden" id="musclePanel">
+          <h3 id="muscleTitle">تمارين التقوية</h3>
+          <div class="panel__body" id="muscleBody"></div>
+        </article>
+
+        <article class="panel hidden" id="guidePanel">
+          <h3 id="guideTitle" data-i18n="howFat">كيف تنقص الدهون؟</h3>
+          <div class="panel__body" id="guideBody"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong data-i18n="brand">منحفكم</strong> — <span data-i18n="footer">دليل تقريبي وليس بديلاً عن استشارة طبيب أو أخصائي تغذية.</span></p>
+  </footer>
+
+  <div class="modal hidden" id="howToModal" role="dialog" aria-modal="true" aria-labelledby="howToTitle">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__card">
+      <button type="button" class="modal__close" data-close-modal data-i18n-aria="close" aria-label="إغلاق">×</button>
+      <p class="modal__place" id="howToPlace"></p>
+      <h3 id="howToTitle"></h3>
+      <ol class="modal__steps" id="howToSteps"></ol>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="tayibatModal" role="dialog" aria-modal="true" aria-labelledby="tayibatModalTitle">
+    <div class="modal__backdrop" data-close-tayibat></div>
+    <div class="modal__card modal__card--wide">
+      <button type="button" class="modal__close" data-close-tayibat data-i18n-aria="close" aria-label="إغلاق">×</button>
+      <h3 id="tayibatModalTitle" data-i18n="tayibatRulesTitle">مسموحات وممنوعات نظام الطيبات</h3>
+      <p class="modal__note" data-i18n="tayibatSource">ملخص تقريبي وفق قوائم منصة الطيبات الرسمية (mytayibat.com) — نظام الدكتور ضياء العوضي. للاستشارة الطبية راجع طبيبك والقوائم المحدثة على الموقع الرسمي.</p>
+      <div class="rules-grid">
+        <div class="rules-col rules-col--ok">
+          <h4 data-i18n="tayibatAllowed">✅ المسموحات</h4>
+          <ul id="tayibatAllowedList"></ul>
+        </div>
+        <div class="rules-col rules-col--no">
+          <h4 data-i18n="tayibatForbidden">❌ الممنوعات</h4>
+          <ul id="tayibatForbiddenList"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="i18n.js"></script>
+  <script src="calorie-scan.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
